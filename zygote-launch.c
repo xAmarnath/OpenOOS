@@ -16,7 +16,9 @@ static void make_socket(const char *name) {
     snprintf(addr.sun_path,sizeof(addr.sun_path),"/dev/socket/%s",name);
     int fd=socket(AF_UNIX,SOCK_STREAM,0);
     if(fd<0) die("socket");
-    /* Refuse to replace any existing socket, including stock sockets. */
+    /* Refuse to replace any existing socket, including stock sockets. 
+    Hi everyone
+    */
     if(bind(fd,(struct sockaddr*)&addr,sizeof(addr))) die("bind");
     if(chmod(addr.sun_path,0660)||chown(addr.sun_path,0,1000)) die("socket permissions");
     char key[128],value[24];
